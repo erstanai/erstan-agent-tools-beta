@@ -59,8 +59,9 @@ continuing a run.
 - Do not claim access to runs launched by another credential or connection. If
   Erstan returns not found, report the ownership boundary and request an
   authorized diagnostic export when appropriate.
-- Do not invent or call `cancel_run`; it is not in the hosted MCP tool set.
-  Cancellation is currently performed in the Erstan UI or another host surface
-  that explicitly exposes it. Re-read `get_run` afterward to confirm status.
+- When the user asks to stop a run, use `cancel_run` on its originating
+  connection if the tool is available. A `cancelling` response acknowledges
+  the request. Poll `get_run` until terminal. On older servers, use the
+  cancellation control in Erstan.
 - Keep credentials, raw sensitive payloads, and unrelated customer data out of
   reports.
