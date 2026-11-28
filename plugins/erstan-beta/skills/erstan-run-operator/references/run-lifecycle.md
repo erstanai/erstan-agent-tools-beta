@@ -34,9 +34,10 @@ report the limitation instead of assuming the latest Skill package was used.
 - Actionability is the top-level `interruptDisposition` returned by `get_run`.
   Submit only when it is exactly `actionable` and `pendingInteraction` is
   present.
-- This MCP tool set does not expose `cancel_run`. Use the Erstan UI or another
-  host surface that explicitly offers cancellation, then confirm with
-  `get_run`.
+- When the user asks to stop a run, use `cancel_run` on its originating
+  connection if the tool is available. A `cancelling` response acknowledges
+  the request. Poll `get_run` until terminal. On older servers, use the
+  cancellation control in Erstan.
 
 ## Follow-up turns
 
